@@ -26,12 +26,14 @@ Do not edit these files by hand. Run the tools again after an update of the game
 | ------------------------------------ | ------------------------ | ----------------------------------------------------------------------------------------------------------------- |
 | `src/items/data/recipes.json`        | `tools/recipes.mjs`      | The documentation files of the game, from the [wiki](https://satisfactory.wiki.gg/wiki/Template:DocsRecipes.json) |
 | `src/factory/data/names.json`        | `tools/recipes.mjs`      | The same files                                                                                                    |
+| `src/factory/data/unlocks.json`      | `tools/unlocks.mjs`      | The same files                                                                                                    |
+| `src/factory/data/game.json`         | `tools/recipes.mjs`      | The version of the game, which you give                                                                           |
 | `src/factory/data/descriptions.json` | `tools/descriptions.mjs` | The texts of the game                                                                                             |
 | `src/factory/data/icons.json`        | `tools/icons.mjs`        | The numbers of the icons in the game                                                                              |
 | `src/factory/data/saved.json`        | `tools/saved.mjs`        | Blueprints and saves from the game                                                                                |
 | `src/factory/data/costs.json`        | `tools/costs.mjs`        | What the buildings cost that saved.json does not have, from the game                                              |
 
-The recipes, the names of the items, the texts and the costs are the ones of game version 1.2.5.3 (December 2026). No amount, time or power of a recipe changed from version 1.0 to that one.
+The recipes, the names of the items, the texts, the costs and the unlocks are the ones of game version 1.2.5.3 (December 2026). `GAME_DATA` has the version and the day of the last check, for the apps. No amount, time or power of a recipe changed from version 1.0 to that one.
 
 The names and the sizes of the buildings come from the documentation file of game Update 8. Newer buildings are in `catalog.ts`. Blueprint files are written in the form of game version 1.1, which later versions read too.
 

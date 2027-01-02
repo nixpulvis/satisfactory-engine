@@ -59,4 +59,6 @@ export { type Plate } from "../production/plates.js";
 export { type ProblemKind } from "../production/problems.js";
 export { type Through } from "../production/through.js";
 export { type PipeRun } from "../production/ways.js";
+export { GAME_DATA } from "./game.js";
+export { Unlock, Unlocks, type Unlockable, type UnlockKind } from "./unlock.js";
 export { Stack, type Feed, type Gate, type Join, type Opening, type Spot, type StackOptions, type Stackable, type Tap } from "./stack.js";

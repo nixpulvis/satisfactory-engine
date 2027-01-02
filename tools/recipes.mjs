@@ -2,7 +2,10 @@
 // Satisfactory Wiki keeps up to date. After an update of the game, get the three files again and run this:
 //
 //   for f in Recipes Items Buildings; do curl -o $f.json "https://satisfactory.wiki.gg/index.php?title=Template:Docs$f.json&action=raw"; done
-//   node tools/recipes.mjs Recipes.json Items.json Buildings.json
+//   node tools/recipes.mjs Recipes.json Items.json Buildings.json 1.2.5.3
+//   node tools/unlocks.mjs Recipes.json Buildings.json
+//
+// The last word is the version of the game. Look at its patch notes first: the wiki does not say for which version its files are.
 import fs from "node:fs";
 import path from "node:path";
 
@@ -17,6 +20,7 @@ const DATA = path.join(import.meta.dirname, "../src"),
       }),
     ),
   [recipes, items, buildings] = process.argv.slice(2, 5).map(read),
+  version = process.argv[5],
   short = (c) => c.replace(/_C$/, ""),
   machine = (c) => short(c).replace(/^Desc_/, ""),
   list = (l) => l.map(({ item, amount }) => [short(item), amount]),
@@ -34,6 +38,7 @@ const DATA = path.join(import.meta.dirname, "../src"),
   generators = Object.values(buildings).filter((b) => isGenerator(b.className)),
   used = new Set([...made.flatMap((r) => [...r.ingredients, ...r.products]).map((i) => i.item), ...generators.flatMap((g) => g.burnsFuel.map((f) => f.fuel))]),
   sorted = (o) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => (a < b ? -1 : 1)));
+if (!/^\d+(\.\d+){3}$/.test(version)) throw new Error("Give the version of the game too, such as 1.2.5.3.");
 const out = {
   // The name, 1 for a fluid, and the points in an AWESOME Sink. Without points, the sink does not take it.
   items: sorted(
@@ -97,6 +102,8 @@ fs.writeFileSync(
     "\n}\n",
 );
 console.log(`${made.length} recipes, ${used.size} items`);
+
+fs.writeFileSync(path.join(DATA, "factory/data/game.json"), JSON.stringify({ version, checked: new Date().toISOString().slice(0, 10) }) + "\n");
 
 // The names also have items that no machine makes, such as the equipment. A name that the files do not have stays as it is.
 const names = JSON.parse(fs.readFileSync(NAMES, "utf8"));

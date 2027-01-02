@@ -32,6 +32,7 @@ import shapes from "./examples/shapes.js";
 import plan from "./examples/plan.js";
 import phases from "./examples/phases.js";
 import sink from "./examples/sink.js";
+import unlocks from "./examples/unlocks.js";
 import solve from "./examples/solve.js";
 import speeds from "./examples/speeds.js";
 import splitters from "./examples/splitters.js";
@@ -383,6 +384,14 @@ export const TOPICS: { id: string; name: string; text: string; examples: Example
         text: "`Phase.all` lists the phases in order. `needs` lists the parts of one phase, and `minutesFor` calculates how long those parts take at your rates.",
         controls: { phase: range("Phase", 2, 1, 5), rate: range("Rate of each part", 5, 1, 60, { text: (v) => `${v} per minute` }) },
         draw: (model, values) => phases(model, values),
+      }),
+      drawn({
+        id: "unlocks",
+        azimuth: FRONT,
+        title: "What a player has unlocked",
+        text: "`Unlock.all` lists the milestones, the research in the MAM and the alternate recipes of the game. `Unlocks` has those of one player: `canUse` says if they can use a machine or a recipe, and `missingFor` what they still need for it. Move the tier up, and see which recipes of each machine the milestones unlock. `GAME_DATA` is the version of the game that this data was checked against.",
+        controls: { tier: range("Tier", 3, 0, 9), research: check("All research in the MAM", false), alternates: check("All alternate recipes", false) },
+        draw: (model, values) => unlocks(model, values),
       }),
     ],
   },

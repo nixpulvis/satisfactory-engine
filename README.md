@@ -24,6 +24,8 @@ import { BlueprintError, Save, fromDrop, fromInput } from "satisfactory-engine/b
 
 The `blueprint` module handles the files around a factory. `fromInput` and `fromDrop` collect the files that a user picks or drops on your page. `Save` reads the blueprint categories from a save file. Catch `BlueprintError` to explain why a file did not load. To read or write the blueprint itself, call `Factory.readBlueprint` or `writeBlueprint` in the `factory` module.
 
+The recipes, costs and unlocks of the library were checked against game version 1.2.5.3 on January 2, 2027. `GAME_DATA` has this version and date for your app, and `Unlocks` tells you which milestones, research or alternate recipes a player still needs for a machine.
+
 The library runs in the browser and needs no server. It reads blueprint files on the computer of the user who opens them, and does not upload them.
 
 |                                   ![Two floors of Constructors, joined by belts and a lift](docs/pictures/stack.png)                                   |                                     ![A Smelter and a Constructor with a belt between them](docs/pictures/belt.png)                                     |
