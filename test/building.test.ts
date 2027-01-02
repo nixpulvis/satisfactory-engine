@@ -77,7 +77,7 @@ describe("Machine", () => {
     expect(again.analysis.machines.map(({ machine, count }) => [machine.id, count])).toEqual([["g", 1], ["m", 1]]); // prettier-ignore
   });
   it("can't be wrong", () => {
-    expect(() => new Machine("SmelterMk1", { recipe: Recipe.of("Recipe_Screw") })).toThrow("Smelter has no recipe Screw.");
+    expect(() => new Machine("SmelterMk1", { recipe: Recipe.of("Recipe_Screw") })).toThrow("Smelter has no recipe Screws.");
     expect(() => new Machine("SmelterMk1", { clock: 3 })).toThrow("from 1% to 250%");
     expect(() => new Machine("SmelterMk1", { somersloops: 2 })).toThrow("room for 1");
     expect(() => new Building("SmelterMk1")).toThrow("new Machine");

@@ -16,6 +16,9 @@ const FIRST = ["Biomass", "Dark Matter Crystal", "Supercomputer"];
 for (const [, id, name] of fs.readFileSync(process.argv[2], "utf8").matchAll(/\[(\d+)\]="([^"]+)"/g))
   if (!OLD.includes(+id) && (!FIRST.includes(name) || !icons.has(name))) icons.set(name, +id);
 
+// The list has the name that this item had before.
+icons.set("Screws", icons.get("Screw"));
+
 // A name can be a little different in the two lists: "Wall Mounted Flood Light" and "Wall-Mounted Flood Light".
 // These have a different name on the signs than in the build menu.
 const ON_SIGNS = {

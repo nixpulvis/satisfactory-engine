@@ -79,7 +79,7 @@ describe("numbersOf", () => {
     expect(keys(flows.get("out"))).toEqual({ perMinute: 120, items: ["Desc_IronScrew"], most: 60 });
     expect(keys(flows.get("in")!.items)).toEqual(["Desc_IronIngot"]);
     expect(textsIn(problems)).toEqual(["1 Mk.1 belt is too slow for the 120/min that it must carry."]);
-    expect(describeBuilding(b.buildings[4], b, numbersOf(b)).numbers).toContainEqual(["Carries", "120/min Screw"]);
+    expect(describeBuilding(b.buildings[4], b, numbersOf(b)).numbers).toContainEqual(["Carries", "120/min Screws"]);
   });
   it("passes through a container", () => {
     const b = screws();
@@ -185,8 +185,8 @@ describe("platesOf", () => {
       ["in", ["Iron Ingot 10/min"], false],
       ["rod", ["Iron Rod 10/min"], true],
       ["between", ["Iron Rod 10/min"], false],
-      ["screw", ["Screw 40/min"], false],
-      ["out", ["Screw 40/min"], false],
+      ["screw", ["Screws 40/min"], false],
+      ["out", ["Screws 40/min"], false],
     ]);
   });
   it("has one plate, in the middle, for belts that follow each other", () => {
@@ -200,7 +200,7 @@ describe("platesOf", () => {
     expect(plates(b).filter((p) => p.layer === "belts")).toEqual([{ id: "b", layer: "belts", lines: ["Iron Ingot 15/min"], at: [6, 0, 0], size: 12, rank: 1, wrong: false }]);
   });
   it("marks a belt that is too slow", () => {
-    expect(plates(screws({ clock: 2.5 }, { clock: 2.5 })).find((p) => p.id === "out")).toMatchObject({ lines: ["Screw 100/min"], wrong: true });
+    expect(plates(screws({ clock: 2.5 }, { clock: 2.5 })).find((p) => p.id === "out")).toMatchObject({ lines: ["Screws 100/min"], wrong: true });
   });
 });
 

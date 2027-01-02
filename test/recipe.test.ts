@@ -19,6 +19,13 @@ describe("Recipe", () => {
     expect(Recipe.all.every((r) => r.key.startsWith("Recipe_"))).toBe(true);
     expect(new Set(Recipe.all.map((r) => r.machine)).size).toBe(11);
   });
+  it("has the names and the power of the current game version", () => {
+    const names = ["Recipe_Screw", "Recipe_Alternate_Screw", "Recipe_Alternate_IronIngot_Leached"].map((key) => Recipe.of(key).name);
+    expect(names).toEqual(["Screws", "Alternate: Cast Screws", "Alternate: Leached Iron Ingot"]);
+    // The MAM unlocks these two, and no Hard Drive.
+    expect(["Recipe_Alternate_EnrichedCoal", "Recipe_Alternate_PolyesterFabric"].map((key) => Recipe.of(key).isAlternate)).toEqual([false, false]);
+    expect(Recipe.all.filter((r) => !r.consumption).map((r) => r.name)).toEqual([]);
+  });
   it("has only a name if the library does not know it", () => {
     const own = Recipe.of("Recipe_ThingOfAMod");
     expect([own.name, own.machine, own.in, own.rates, own.consumption]).toEqual(["Thing Of AMod", undefined, [], { in: [], out: [] }, 0]);

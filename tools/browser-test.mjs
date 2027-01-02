@@ -78,7 +78,7 @@ await Promise.all([
     const plates = await page.locator(".lb:not(.part)").evaluateAll((l) => l.filter((e) => e.style.visibility === "visible").map((e) => e.innerText));
     check(
       `example: each kind of machine has its plate before the belts: ${plates.join(", ")}`,
-      ["Iron Ore 60/min", "Iron Ingot 30/min", "Iron Plate 15/min", "Iron Rod 15/min", "Screw 30/min", "Reinforced Iron Plate 5/min"].every((t) => plates.includes(t)),
+      ["Iron Ore 60/min", "Iron Ingot 30/min", "Iron Plate 15/min", "Iron Rod 15/min", "Screws 30/min", "Reinforced Iron Plate 5/min"].every((t) => plates.includes(t)),
     );
     await page.locator("#info .open", { hasText: "Iron Ore" }).click();
     await page.fill("#set-clock", "50");
